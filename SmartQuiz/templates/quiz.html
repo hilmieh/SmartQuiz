@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h3>SmartQuiz</h3>
+</div>
+
+<div class="container">
+<form method="POST">
+
+{% for s in soal %}
+<div class="card">
+    <p><b>{{ loop.index }}. {{ s.pertanyaan }}</b></p>
+
+    <label class="option">
+        <input type="radio" name="{{s.id}}" value="a"> {{s.a}}
+    </label>
+
+    <label class="option">
+        <input type="radio" name="{{s.id}}" value="b"> {{s.b}}
+    </label>
+
+    <label class="option">
+        <input type="radio" name="{{s.id}}" value="c"> {{s.c}}
+    </label>
+
+    <label class="option">
+        <input type="radio" name="{{s.id}}" value="d"> {{s.d}}
+    </label>
+</div>
+{% endfor %}
+
+<div class="card center">
+    <button type="submit">Submit Jawaban</button>
+</div>
+
+</form>
+</div>

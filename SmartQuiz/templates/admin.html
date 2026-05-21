@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h3>Admin Panel</h3>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Tambah Soal</h3>
+<form method="POST">
+<input name="pertanyaan" placeholder="Soal"><br>
+<input name="a" placeholder="A"><br>
+<input name="b" placeholder="B"><br>
+<input name="c" placeholder="C"><br>
+<input name="d" placeholder="D"><br>
+<input name="jawaban" placeholder="Jawaban (a/b/c/d)"><br>
+<button type="submit">Tambah</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Daftar Soal</h3>
+{% for s in soal %}
+<p>{{ loop.index }}. {{ s.pertanyaan }}</p>
+{% endfor %}
+</div>
+
+</div>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h1>Kelola Soal 📝</h1>
+
+    <form method="post">
+        <input name="pertanyaan" placeholder="Pertanyaan"><br>
+        <input name="a" placeholder="A"><br>
+        <input name="b" placeholder="B"><br>
+        <input name="c" placeholder="C"><br>
+        <input name="d" placeholder="D"><br>
+        <input name="jawaban" placeholder="Jawaban benar (a/b/c/d)"><br><br>
+        <button>Tambah Soal</button>
+    </form>
+
+    <hr><br>
+
+    <h3>Daftar Soal</h3>
+
+    {% for s in soal %}
+        <p>{{ s.pertanyaan }} ({{ s.jawaban }})</p>
+    {% endfor %}
+</div>

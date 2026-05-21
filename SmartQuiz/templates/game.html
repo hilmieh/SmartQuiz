@@ -1,0 +1,105 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h2>📚 Game Bahasa Indonesia</h2>
+</div>
+
+<div class="game-box">
+
+    <h2 id="score">Score: 0</h2>
+    <h3 id="timer">⏱️ 60</h3>
+
+    <h1 id="question"></h1>
+
+    <input type="text" id="answer" placeholder="Jawaban..."
+    style="width:250px; text-align:center; font-size:18px;">
+
+    <br><br>
+
+    <button onclick="checkAnswer()">Jawab</button>
+
+</div>
+
+<script>
+// DATA SOAL BAHASA INDONESIA
+let data = [
+    {q: "Antonim dari 'besar'", a: "kecil"},
+    {q: "Sinonim dari 'indah'", a: "cantik"},
+    {q: "Antonim dari 'cepat'", a: "lambat"},
+    {q: "Sinonim dari 'pandai'", a: "cerdas"},
+    {q: "Antonim dari 'tinggi'", a: "rendah"},
+    {q: "Sinonim dari 'marah'", a: "emosi"},
+    {q: "Antonim dari 'panjang'", a: "pendek"},
+    {q: "Sinonim dari 'bahagia'", a: "senang"},
+    {q: "Antonim dari 'terang'", a: "gelap"},
+    {q: "Sinonim dari 'rajin'", a: "giat"}
+];
+
+// RANDOM SOAL
+data.sort(() => 0.5 - Math.random());
+
+let index = 0;
+let score = 0;
+
+// LOAD SOAL
+function loadQuestion(){
+    document.getElementById("question").innerHTML = data[index].q;
+    document.getElementById("answer").value = "";
+}
+
+// CEK JAWABAN
+function checkAnswer(){
+    let user = document.getElementById("answer").value.toLowerCase().trim();
+
+    if(user === data[index].a){
+        score += 10;
+    }
+
+    document.getElementById("score").innerHTML = "Score: " + score;
+
+    index++;
+    if(index < data.length){
+        loadQuestion();
+    } else {
+        saveScore();
+    }
+}
+
+// SIMPAN SKOR
+function saveScore(){
+    fetch('/save_score', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: 'score=' + score
+    }).then(() => {
+        alert("Game selesai! Skor kamu: " + score);
+        window.location.href = "/leaderboard";
+    });
+}
+
+// TIMER
+let time = 60;
+let timer = document.getElementById("timer");
+
+let interval = setInterval(() => {
+    time--;
+    timer.innerHTML = "⏱️ " + time;
+
+    if(time <= 0){
+        clearInterval(interval);
+        saveScore();
+    }
+}, 1000);
+
+// ENTER = SUBMIT
+document.getElementById("answer").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        checkAnswer();
+    }
+});
+
+// START GAME
+loadQuestion();
+</script>

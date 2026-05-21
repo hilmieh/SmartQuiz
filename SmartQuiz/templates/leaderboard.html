@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h3>🏆 Leaderboard</h3>
+</div>
+
+<div class="container">
+<div class="card">
+    <h2>Ranking Siswa</h2>
+
+    {% for d in data %}
+    <p>{{ loop.index }}. {{ d.username }} - {{ d.nilai }}</p>
+    {% endfor %}
+
+</div>
+</div>

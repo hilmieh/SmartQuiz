@@ -1,0 +1,12 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h1>Halo {{ session['user'] }} 👋</h1>
+    <p>Yuk mulai belajar</p>
+
+    <div class="menu-grid">
+        <a href="/game" class="menu-card">🎮 Game</a>
+        <a href="/leaderboard" class="menu-card">🏆 Ranking</a>
+        <a href="/logout" class="menu-card">🚪 Logout</a>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+    <h2>SmartQuiz</h2>
+    <div>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container center">
+
+    <h1>Halo, {{ session['user'] }} 👋</h1>
+    <p>Silakan pilih menu belajar</p>
+
+    <div class="menu-grid">
+
+        <a href="/quiz" class="menu-card">📝 Quiz</a>
+        <a href="/game" class="menu-card">🎮 Game</a>
+        <a href="/leaderboard" class="menu-card">🏆 Ranking</a>
+
+        {% if session['role'] == 'admin' %}
+        <a href="/admin" class="menu-card">⚙️ Admin</a>
+        {% endif %}
+
+    </div>
+
+</div>
